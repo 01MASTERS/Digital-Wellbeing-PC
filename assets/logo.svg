@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A setting sun: its reflection is a bar chart of screen time getting shorter. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#45464c"/>
+      <stop offset="1" stop-color="#1d1e21"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="130" x2="0" y2="282" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ff9a3d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#body)" d="M256 16C420 16 496 92 496 256S420 496 256 496 16 420 16 256 92 16 256 16Z"/>
+  <path fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="5" d="M256 19C417 19 493 95 493 256S417 493 256 493 19 417 19 256 95 19 256 19Z"/>
+  <path fill="url(#sun)" d="M124 268A132 132 0 0 1 388 268Z"/>
+  <rect x="124" y="298" width="264" height="30" rx="15" fill="#ff9a3d"/>
+  <rect x="168" y="350" width="176" height="30" rx="15" fill="#ff9a3d" fill-opacity=".72"/>
+  <rect x="212" y="402" width="88" height="30" rx="15" fill="#ff9a3d" fill-opacity=".46"/>
+</svg>

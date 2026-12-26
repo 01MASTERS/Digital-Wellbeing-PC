@@ -1,12 +1,14 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-py -3 -m pip install -r requirements.txt
-if errorlevel 1 exit /b 1
-py -3 -m pip install Pillow PyInstaller
-if errorlevel 1 exit /b 1
-py -3 -m scripts.create_icon
-if errorlevel 1 exit /b 1
-py -3 -m PyInstaller --noconfirm --clean --onefile --windowed --name DigitalWellbeing --icon "assets\icon.ico" --add-data "digital_wellbeing\web;digital_wellbeing\web" --add-data "assets\icon.ico;assets" --add-data "assets\icon.png;assets" --hidden-import PIL --hidden-import win32com --hidden-import win32com.client run.py
-if errorlevel 1 exit /b 1
+rem Build outside the project: this folder may be synced by OneDrive, and build files run to gigabytes.
+if not defined CARGO_TARGET_DIR set "CARGO_TARGET_DIR=%LOCALAPPDATA%\Temp\digital-wellbeing-build"
+rem Include Microsoft's C runtime, which not every PC has, and leave the name of whoever builds it out of the program.
+set "FLAGS='-Ctarget-feature=+crt-static', '--remap-path-prefix=%USERPROFILE%=~'"
+cargo build --release --config "build.rustflags=[%FLAGS%]" || exit /b 1
+if not exist dist mkdir dist
+copy /y "%CARGO_TARGET_DIR%\release\DigitalWellbeing.exe" dist\ >nul || (
+  echo Could not replace dist\DigitalWellbeing.exe. Quit Digital Wellbeing from its tray icon and try again.
+  exit /b 1
+)
 echo Built dist\DigitalWellbeing.exe

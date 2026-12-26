@@ -1,27 +1,20 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
+# Build output
+/target/
+/dist/
 
-# PyInstaller build outputs
-build/
-dist/
-*.spec
-
-# Type checking & test caches
-.mypy_cache/
-.pytest_cache/
-.ruff_cache/
-
-# Local database & logs
-.local-data/
+# Local data and logs
 *.log
 *.sqlite3
 
-# Test & smoke run artifacts
-artifacts/
-
-# Workspace & editor configurations
+# Editors and tools
 .agents/
 .vscode/
 .idea/
+
+# Left over from the Python version
+/build/
+/artifacts/
+/.local-data/
+/.mypy_cache/
+/.ruff_cache/
+*.spec
